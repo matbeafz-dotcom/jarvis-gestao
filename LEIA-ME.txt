@@ -1,25 +1,18 @@
-# JARVIS — Gestão Empresarial (protótipo gratuito)
+JARVIS — Gestão Empresarial (versão 2)
 
-## O que esta versão faz
-- Cadastro de produtos com custo, estoque, mínimo, validade e dois preços.
-- Cadastro de clientes (consumidor final ou revendedor).
-- Cadastro de fornecedores.
-- Registro de vendas com baixa automática de estoque.
-- Registro de compras com entrada automática de estoque.
-- Lançamentos de despesas, aportes, retiradas e outras entradas.
-- Painel resumido e backup/restauração em JSON.
+RECURSOS
+- Cadastro de produtos, custos, preços, estoque mínimo e validade.
+- Cadastro de clientes e revendedores e fornecedores.
+- Registro de vendas com baixa de estoque e estimativa de custo/lucro.
+- Registro de compras com entrada de estoque.
+- Lançamentos financeiros: despesas, aportes, retiradas e outras entradas.
+- Contas a pagar e receber, vencimentos, alertas de atraso e baixa manual.
+- Painel financeiro e backup/restauração em JSON.
 
-## Como testar
-Abra `index.html` em um navegador moderno. Os dados ficam no armazenamento local desse navegador.
+PUBLICAÇÃO
+Substitua os arquivos antigos no repositório GitHub pelos arquivos deste pacote, mantendo a mesma pasta raiz e branch já usada no GitHub Pages. Aguarde a publicação e recarregue o site.
 
-## Como instalar como aplicativo
-Para instalar como PWA, os arquivos precisam estar publicados em um endereço HTTPS. Uma opção é usar hospedagem estática gratuita, como GitHub Pages. Depois abra o endereço no navegador:
-- iPhone/iPad: Safari > Compartilhar > Adicionar à Tela de Início.
-- Android: Chrome > menu > Instalar aplicativo / Adicionar à tela inicial.
-- Computador: use o ícone Instalar do navegador, quando disponível.
+IMPORTANTE
+Antes de atualizar, exporte um backup da versão atual. Os dados ficam no armazenamento local do navegador; não há sincronização entre celular e computador, login, nuvem ou integração WhatsApp. Para transferir dados, exporte o backup em um aparelho e importe no outro. O backup contém informações comerciais e deve ser guardado em local seguro.
 
-## Importante sobre dados
-Esta versão não sincroniza automaticamente entre aparelhos. Exporte um backup em um dispositivo e importe no outro. O arquivo de backup contém informações comerciais e deve ser guardado com segurança. Limpar dados do navegador pode apagar os registros locais.
-
-## Limitações
-Protótipo inicial, sem login, sem sincronização em nuvem, sem integração com WhatsApp, sem emissão fiscal e sem controle de acesso por funcionário. Não substitui contabilidade nem sistemas obrigatórios. Registre e comercialize somente produtos cuja venda seja legalmente autorizada e observe exigências sanitárias, licenças, prescrições e rastreabilidade aplicáveis.
+Este é um protótipo administrativo gratuito, não substitui contabilidade, documentos fiscais nem sistemas regulatórios obrigatórios. Use apenas para produtos cuja comercialização seja legalmente autorizada e observe as licenças, prescrições, controles sanitários e rastreabilidade aplicáveis.
