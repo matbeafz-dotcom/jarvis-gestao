@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101b2d">
+<link rel="manifest" href="manifest.webmanifest">
+<title>JARVIS — Gestão Empresarial</title>
+<style>
+:root{--bg:#0b1220;--panel:#121e31;--panel2:#192840;--line:#263852;--text:#edf3fb;--muted:#9fb0c7;--accent:#55b6a9;--red:#f07b7b;--yellow:#e9c46a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 20px;background:#101b2d;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#286d78,#17344b);display:grid;place-items:center;font-weight:800;font-size:19px}
+h1{font-size:18px;margin:0}header small{color:var(--muted)}
+main{max-width:1100px;margin:auto;padding:18px}
+nav{display:flex;gap:8px;overflow:auto;padding:2px 0 14px;scrollbar-width:none}
+nav button{white-space:nowrap;background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:10px 13px;border-radius:11px}
+nav button.active{background:#214a54;color:#fff;border-color:#397e83}
+button,.btn{cursor:pointer}button.primary{background:var(--accent);color:#071b1a;border:0;font-weight:700;padding:11px 15px;border-radius:10px}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:10px 13px;border-radius:10px}
+button.danger{background:#47272d;color:#ffd9d9;border:1px solid #70404a;padding:8px 10px;border-radius:9px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;min-width:0}
+.metric small{color:var(--muted)}.metric strong{display:block;font-size:23px;margin-top:7px;overflow-wrap:anywhere}
+h2{font-size:19px;margin:5px 0 14px}h3{font-size:15px;margin:0 0 12px}
+section{display:none}section.active{display:block}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:block;color:var(--muted);font-size:13px;margin-bottom:5px}
+input,select,textarea{width:100%;background:#0d1727;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit}
+input:focus,select:focus{outline:2px solid #397e83}
+.field{min-width:0} .wide{grid-column:1/-1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
+.tablewrap{overflow:auto}.empty{color:var(--muted);padding:20px;text-align:center}
+.note{color:var(--muted);font-size:12px;line-height:1.5}
+.pill{display:inline-block;border-radius:99px;background:#1e3948;color:#b9e8df;padding:4px 8px;font-size:11px}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.alert{background:#3b3220;border:1px solid #66542d;padding:12px;border-radius:10px;color:#f6df9d;font-size:13px}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 5px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:13px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.metric strong{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">J</div><div><h1>JARVIS</h1><small>Gestão empresarial • Painel do administrador</small></div></div></header>
+<main>
+<nav id="nav">
+<button class="active" data-tab="inicio">Visão geral</button><button data-tab="produtos">Produtos / estoque</button><button data-tab="clientes">Clientes</button><button data-tab="fornecedores">Fornecedores</button><button data-tab="vendas">Vendas</button><button data-tab="compras">Compras</button><button data-tab="financeiro">Financeiro</button><button data-tab="backup">Backup</button>
+</nav>
+<section id="inicio" class="active">
+<div class="row between"><div><h2>Visão geral</h2><p class="note">Resumo dos lançamentos registrados neste dispositivo.</p></div><span class="pill">Versão inicial</span></div>
+<div class="grid">
+<div class="card metric"><small>Vendas registradas</small><strong id="mVendas">R$ 0,00</strong></div>
+<div class="card metric"><small>Despesas registradas</small><strong id="mDespesas">R$ 0,00</strong></div>
+<div class="card metric"><small>Resultado estimado*</small><strong id="mResultado">R$ 0,00</strong></div>
+<div class="card metric"><small>Itens em estoque</small><strong id="mEstoque">0</strong></div>
+</div>
+<div class="card" style="margin-top:12px"><h3>Estoque baixo</h3><div id="baixo" class="empty">Nenhum produto cadastrado.</div></div>
+<p class="note">*Resultado simplificado: vendas menos custo das mercadorias vendidas e despesas lançadas. Não substitui escrituração contábil.</p>
+</section>
+<section id="produtos">
+<h2>Produtos e estoque</h2>
+<div class="card"><h3>Cadastrar produto</h3><form id="formProduto" class="formgrid">
+<div class="field"><label>Nome do produto *</label><input name="nome" required></div><div class="field"><label>Categoria</label><input name="categoria" placeholder="Ex.: suplemento, acessório"></div>
+<div class="field"><label>Custo unitário (R$)</label><input name="custo" type="number" min="0" step=".01" value="0"></div><div class="field"><label>Estoque inicial</label><input name="qtd" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label>Preço consumidor final (R$)</label><input name="preco" type="number" min="0" step=".01" value="0"></div><div class="field"><label>Preço revendedor (R$)</label><input name="precoRev" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>Estoque mínimo</label><input name="minimo" type="number" min="0" step="1" value="0"></div><div class="field"><label>Validade (opcional)</label><input name="validade" type="date"></div>
+<div class="wide"><button class="primary">Salvar produto</button></div></form></div>
+<div class="card" style="margin-top:12px"><div class="row between"><h3>Produtos cadastrados</h3><span class="pill" id="contProdutos">0 produtos</span></div><div class="tablewrap" id="listaProdutos"></div></div>
+</section>
+<section id="clientes"><h2>Clientes e revendedores</h2><div class="card"><h3>Novo cadastro</h3><form id="formCliente" class="formgrid"><div class="field"><label>Nome *</label><input name="nome" required></div><div class="field"><label>Tipo</label><select name="tipo"><option>Consumidor final</option><option>Revendedor</option></select></div><div class="field"><label>Telefone</label><input name="telefone"></div><div class="field"><label>Observações</label><input name="obs"></div><div class="wide"><button class="primary">Salvar cliente</button></div></form></div><div class="card" style="margin-top:12px"><div class="tablewrap" id="listaClientes"></div></div></section>
+<section id="fornecedores"><h2>Fornecedores</h2><div class="card"><form id="formFornecedor" class="formgrid"><div class="field"><label>Nome / empresa *</label><input name="nome" required></div><div class="field"><label>Contato</label><input name="contato"></div><div class="field"><label>Telefone</label><input name="telefone"></div><div class="field"><label>Observações</label><input name="obs"></div><div class="wide"><button class="primary">Salvar fornecedor</button></div></form></div><div class="card" style="margin-top:12px"><div class="tablewrap" id="listaFornecedores"></div></div></section>
+<section id="vendas"><h2>Registrar venda</h2><div class="card"><form id="formVenda" class="formgrid"><div class="field"><label>Produto *</label><select name="produto" id="vProduto" required></select></div><div class="field"><label>Cliente</label><select name="cliente" id="vCliente"><option value="">Venda sem cadastro</option></select></div><div class="field"><label>Tipo de preço</label><select name="tipo"><option value="preco">Consumidor final</option><option value="precoRev">Revendedor</option></select></div><div class="field"><label>Quantidade *</label><input name="qtd" type="number" min="1" step="1" value="1" required></div><div class="field"><label>Preço unitário praticado (R$)</label><input name="valor" type="number" min="0" step=".01" placeholder="Deixe vazio para usar tabela"></div><div class="field"><label>Forma de pagamento</label><select name="pagamento"><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option>Transferência</option><option>A prazo</option></select></div><div class="wide"><button class="primary">Registrar venda e baixar estoque</button></div></form><p class="note">O registro é apenas administrativo. Utilize-o somente para produtos cuja comercialização e dispensação sejam legalmente autorizadas, com as licenças, prescrições e controles exigidos.</p></div><div class="card" style="margin-top:12px"><h3>Histórico de vendas</h3><div class="tablewrap" id="listaVendas"></div></div></section>
+<section id="compras"><h2>Registrar compra de estoque</h2><div class="card"><form id="formCompra" class="formgrid"><div class="field"><label>Produto *</label><select name="produto" id="cProduto" required></select></div><div class="field"><label>Fornecedor</label><select name="fornecedor" id="cFornecedor"><option value="">Não informado</option></select></div><div class="field"><label>Quantidade *</label><input name="qtd" type="number" min="1" step="1" value="1" required></div><div class="field"><label>Custo unitário (R$) *</label><input name="custo" type="number" min="0" step=".01" required></div><div class="field"><label>Pagamento</label><select name="pagamento"><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option>Transferência</option><option>A prazo</option></select></div><div class="wide"><button class="primary">Registrar compra e aumentar estoque</button></div></form></div><div class="card" style="margin-top:12px"><h3>Histórico de compras</h3><div class="tablewrap" id="listaCompras"></div></div></section>
+<section id="financeiro"><h2>Financeiro, capital e investimentos</h2>
+<div class="grid"><div class="card metric"><small>Entradas de vendas</small><strong id="fEntradas">R$ 0,00</strong></div><div class="card metric"><small>Compras de estoque</small><strong id="fCompras">R$ 0,00</strong></div><div class="card metric"><small>Despesas</small><strong id="fDespesas">R$ 0,00</strong></div><div class="card metric"><small>Aportes líquidos</small><strong id="fCapital">R$ 0,00</strong></div></div>
+<div class="card" style="margin-top:12px"><h3>Lançamento financeiro</h3><form id="formFin" class="formgrid"><div class="field"><label>Tipo</label><select name="tipo"><option value="despesa">Despesa operacional</option><option value="aporte">Aporte de capital</option><option value="retirada">Retirada do proprietário</option><option value="outro">Outra entrada</option></select></div><div class="field"><label>Descrição *</label><input name="descricao" required></div><div class="field"><label>Valor (R$) *</label><input name="valor" type="number" min=".01" step=".01" required></div><div class="field"><label>Data</label><input name="data" type="date"></div><div class="wide"><button class="primary">Salvar lançamento</button></div></form></div>
+<div class="card" style="margin-top:12px"><h3>Histórico financeiro</h3><div class="tablewrap" id="listaFin"></div></div></section>
+<section id="backup"><h2>Backup e segurança</h2><div class="card"><h3>Seus dados ficam neste dispositivo</h3><p class="note">Esta versão não envia seus dados para a internet. Faça backups frequentes e guarde o arquivo em local seguro. Para usar em outro aparelho, exporte aqui e importe no outro dispositivo. Importar um backup substitui os dados atuais.</p><div class="actions"><button class="primary" id="exportar">Exportar backup</button><label class="secondary" style="display:inline-flex;align-items:center;cursor:pointer">Importar backup<input id="importar" type="file" accept="application/json" hidden></label></div><hr><button class="danger" id="limpar">Apagar todos os dados deste dispositivo</button></div></section>
+<footer>JARVIS Gestão • Protótipo gratuito • Seus registros não substituem documentos fiscais, contabilidade ou sistemas regulatórios obrigatórios.</footer>
+</main>
+<script>
+const KEY='jarvis_gestao_v1';
+const empty=()=>({produtos:[],clientes:[],fornecedores:[],vendas:[],compras:[],financeiro:[]});
+let db=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||empty()}catch(e){return empty()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+const money=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const date=()=>new Date().toISOString().slice(0,10);
+function table(headers,rows){if(!rows.length)return '<div class="empty">Nenhum registro ainda.</div>';return '<table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>'}
+function opt(arr,placeholder){return '<option value="">'+placeholder+'</option>'+arr.map(x=>`<option value="${x.id}">${esc(x.nome)}</option>`).join('')}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('main section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));});
+function render(){
+ const totalV=db.vendas.reduce((s,x)=>s+x.total,0), totalD=db.financeiro.filter(x=>x.tipo==='despesa').reduce((s,x)=>s+x.valor,0);
+ const custoV=db.vendas.reduce((s,x)=>s+x.custoTotal,0);
+ document.getElementById('mVendas').textContent=money(totalV);document.getElementById('mDespesas').textContent=money(totalD);
+ document.getElementById('mResultado').textContent=money(totalV-custoV-totalD);
+ document.getElementById('mEstoque').textContent=db.produtos.reduce((s,p)=>s+p.qtd,0);
+ const baixos=db.produtos.filter(p=>p.qtd<=p.minimo);
+ document.getElementById('baixo').innerHTML=baixos.length?table(['Produto','Quantidade','Mínimo'],baixos.map(p=>`<tr><td>${esc(p.nome)}</td><td>${p.qtd}</td><td>${p.minimo}</td></tr>`)):'<div class="empty">Nenhum produto abaixo do mínimo.</div>';
+ document.getElementById('contProdutos').textContent=db.produtos.length+' produtos';
+ document.getElementById('listaProdutos').innerHTML=table(['Produto','Estoque','Custo','Consumidor','Revendedor','Validade'],db.produtos.map(p=>`<tr><td>${esc(p.nome)}</td><td>${p.qtd}</td><td>${money(p.custo)}</td><td>${money(p.preco)}</td><td>${money(p.precoRev)}</td><td>${esc(p.validade||'—')}</td></tr>`));
+ document.getElementById('listaClientes').innerHTML=table(['Nome','Tipo','Telefone','Observações'],db.clientes.map(x=>`<tr><td>${esc(x.nome)}</td><td>${esc(x.tipo)}</td><td>${esc(x.telefone)}</td><td>${esc(x.obs)}</td></tr>`));
+ document.getElementById('listaFornecedores').innerHTML=table(['Fornecedor','Contato','Telefone','Observações'],db.fornecedores.map(x=>`<tr><td>${esc(x.nome)}</td><td>${esc(x.contato)}</td><td>${esc(x.telefone)}</td><td>${esc(x.obs)}</td></tr>`));
+ document.getElementById('listaVendas').innerHTML=table(['Data','Produto','Cliente','Qtd.','Total','Pagamento'],db.vendas.slice().reverse().map(x=>`<tr><td>${x.data}</td><td>${esc(x.produtoNome)}</td><td>${esc(x.clienteNome||'—')}</td><td>${x.qtd}</td><td>${money(x.total)}</td><td>${esc(x.pagamento)}</td></tr>`));
+ document.getElementById('listaCompras').innerHTML=table(['Data','Produto','Fornecedor','Qtd.','Total'],db.compras.slice().reverse().map(x=>`<tr><td>${x.data}</td><td>${esc(x.produtoNome)}</td><td>${esc(x.fornecedorNome||'—')}</td><td>${x.qtd}</td><td>${money(x.total)}</td></tr>`));
+ document.getElementById('fEntradas').textContent=money(totalV+db.financeiro.filter(x=>x.tipo==='outro').reduce((s,x)=>s+x.valor,0));
+ document.getElementById('fCompras').textContent=money(db.compras.reduce((s,x)=>s+x.total,0));
+ document.getElementById('fDespesas').textContent=money(totalD);
+ document.getElementById('fCapital').textContent=money(db.financeiro.filter(x=>x.tipo==='aporte').reduce((s,x)=>s+x.valor,0)-db.financeiro.filter(x=>x.tipo==='retirada').reduce((s,x)=>s+x.valor,0));
+ document.getElementById('listaFin').innerHTML=table(['Data','Tipo','Descrição','Valor'],db.financeiro.slice().reverse().map(x=>`<tr><td>${x.data}</td><td>${esc(x.tipo)}</td><td>${esc(x.descricao)}</td><td>${money(x.valor)}</td></tr>`));
+ document.getElementById('vProduto').innerHTML=opt(db.produtos,'Selecione produto');document.getElementById('cProduto').innerHTML=opt(db.produtos,'Selecione produto');
+ document.getElementById('vCliente').innerHTML=opt(db.clientes,'Venda sem cadastro');document.getElementById('cFornecedor').innerHTML=opt(db.fornecedores,'Não informado');
+}
+function data(form){return Object.fromEntries(new FormData(form).entries())}
+document.getElementById('formProduto').onsubmit=e=>{e.preventDefault();let x=data(e.target);db.produtos.push({id:crypto.randomUUID(),nome:x.nome,categoria:x.categoria,custo:+x.custo,qtd:+x.qtd,preco:+x.preco,precoRev:+x.precoRev,minimo:+x.minimo,validade:x.validade});e.target.reset();save()};
+document.getElementById('formCliente').onsubmit=e=>{e.preventDefault();let x=data(e.target);db.clientes.push({id:crypto.randomUUID(),...x});e.target.reset();save()};
+document.getElementById('formFornecedor').onsubmit=e=>{e.preventDefault();let x=data(e.target);db.fornecedores.push({id:crypto.randomUUID(),...x});e.target.reset();save()};
+document.getElementById('formVenda').onsubmit=e=>{e.preventDefault();let x=data(e.target),p=db.produtos.find(z=>z.id===x.produto);if(!p)return alert('Cadastre ou selecione um produto.');let q=+x.qtd;if(q>p.qtd)return alert('Estoque insuficiente.');let cli=db.clientes.find(z=>z.id===x.cliente),unit=x.valor===''?p[x.tipo]:+x.valor,total=unit*q;p.qtd-=q;db.vendas.push({id:crypto.randomUUID(),data:date(),produtoNome:p.nome,clienteNome:cli?.nome||'',qtd:q,total,custoTotal:p.custo*q,pagamento:x.pagamento});e.target.reset();save()};
+document.getElementById('formCompra').onsubmit=e=>{e.preventDefault();let x=data(e.target),p=db.produtos.find(z=>z.id===x.produto);if(!p)return alert('Selecione um produto.');let q=+x.qtd,c=+x.custo,f=db.fornecedores.find(z=>z.id===x.fornecedor);p.qtd+=q;p.custo=c;db.compras.push({id:crypto.randomUUID(),data:date(),produtoNome:p.nome,fornecedorNome:f?.nome||'',qtd:q,custo:c,total:q*c,pagamento:x.pagamento});e.target.reset();save()};
+document.getElementById('formFin').onsubmit=e=>{e.preventDefault();let x=data(e.target);db.financeiro.push({id:crypto.randomUUID(),tipo:x.tipo,descricao:x.descricao,valor:+x.valor,data:x.data||date()});e.target.reset();save()};
+document.getElementById('exportar').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-jarvis-'+date()+'.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importar').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x.produtos||!x.clientes||!x.financeiro)throw Error();if(confirm('Importar substituirá os dados atuais. Continuar?')){db=x;save();alert('Backup importado.')}}catch(err){alert('Arquivo de backup inválido.')}e.target.value=''};
+document.getElementById('limpar').onclick=()=>{if(confirm('Apagar permanentemente todos os registros deste dispositivo? Exporte um backup antes.')){db=empty();save()}};
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
